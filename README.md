@@ -45,6 +45,18 @@ The evaluators retain their individual development histories. The headset and gl
 
 The [four-button bench sketch](firmware/four_button_test/four_button_test.ino) is an earlier input experiment using a Seeed XIAO ESP32S3 and four momentary switches. Open it in Arduino IDE and set the serial monitor to 115200 baud.
 
+## Compile the button test
+
+The four-button sketch uses the ESP32 board core alone. With Arduino CLI installed, run these commands from the repository root.
+
+~~~sh
+arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+arduino-cli core install esp32:esp32@3.0.7 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32S3 firmware/four_button_test
+~~~
+
+With the sketch uploaded to a XIAO ESP32S3, open a serial monitor at 115200 baud to see the switch events.
+
 ## Unity project
 
 The [GAIN AI team repository](https://github.com/NASA-SUITS-Teams/MIT-SUITS-GAIN-AI-2026) hosts the shared source. Team members with access can open its `unity` folder in Unity Hub using **2022.3.62f3**. The two evaluator repositories above can be explored independently.
